@@ -1,0 +1,29 @@
+{
+    "name": "shubhamcodes/module-exchange-converter",
+    "description": "Store-scoped exchange-rate lookup and daily history for Adobe Commerce and Magento Open Source.",
+    "type": "magento2-module",
+    "version": "1.0.6",
+    "license": "MIT",
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "ext-curl": "*",
+        "magento/framework": "^103.0.8",
+        "magento/module-config": "^101.2.8",
+        "magento/module-backend": "^102.0.8",
+        "magento/module-store": "^101.1.8",
+        "magento/module-webapi": "^100.4.7",
+        "magento/module-graph-ql": "^100.4.8",
+        "magento/module-theme": "^101.1",
+        "magento/theme-frontend-luma": "^100.4.8",
+        "psr/log": "^2.0 || ^3.0",
+        "webonyx/graphql-php": "^15.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "ShubhamCodes\\ExchangeConverter\\": ""
+        }
+    }
+}

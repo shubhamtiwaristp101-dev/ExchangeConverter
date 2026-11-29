@@ -1,0 +1,20 @@
+# Module-local tools and dependencies
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpcs-cache
+/coverage/
+
+# Local settings and credentials
+/.env
+/.env.*
+!/.env.example
+/auth.json
+/.credentials
+
+# Editor and operating system files
+/.idea/
+/.vscode/
+*.swp
+.DS_Store
+Thumbs.db
