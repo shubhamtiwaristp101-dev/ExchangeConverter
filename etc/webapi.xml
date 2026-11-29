@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/exchange-converter/currencies" method="GET">
+        <service class="ShubhamCodes\ExchangeConverter\Api\ExchangeRateServiceInterface" method="getCurrencies"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/exchange-converter/latest/:base/:quote" method="GET">
+        <service class="ShubhamCodes\ExchangeConverter\Api\ExchangeRateServiceInterface" method="getLatest"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/exchange-converter/history/:base/:quote/:days" method="GET">
+        <service class="ShubhamCodes\ExchangeConverter\Api\ExchangeRateServiceInterface" method="getHistory"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/exchange-converter/details/:base/:quote" method="GET">
+        <service class="ShubhamCodes\ExchangeConverter\Api\ExchangeRateServiceInterface" method="getPairDetails"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

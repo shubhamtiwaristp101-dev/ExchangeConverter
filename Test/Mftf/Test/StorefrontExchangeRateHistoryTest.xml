@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/testSchema.xsd">
+    <test name="StorefrontExchangeRateHistoryTest">
+        <annotations>
+            <features value="Exchange Converter"/>
+            <stories value="Storefront currency conversion"/>
+            <title value="Explore exchange-rate history across all chart periods"/>
+            <description value="Switch between the three supported periods and verify the matching daily observations in the accessible table."/>
+            <severity value="MAJOR"/>
+            <group value="exchange_converter"/>
+        </annotations>
+        <actionGroup ref="StorefrontOpenExchangeConverterActionGroup" stepKey="openConverter"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.fromCurrency}}" userInput="EUR" stepKey="chooseSource"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="EUR" stepKey="chooseDestination"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="1 EUR = 1 EUR" time="30" stepKey="waitForIdentityRate"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.dailyRates}}" time="30" stepKey="waitForDailyRateTable"/>
+        <click selector="{{StorefrontExchangeConverterSection.dailyRates}}" stepKey="openDailyRateTable"/>
+        <click selector="{{StorefrontExchangeConverterSection.sevenDays}}" stepKey="choose7Days"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.rowByNumber('7')}}" time="30" stepKey="waitFor7Rows"/>
+        <seeNumberOfElements selector="{{StorefrontExchangeConverterSection.rows}}" userInput="7" stepKey="count7DailyRates"/>
+        <click selector="{{StorefrontExchangeConverterSection.ninetyDays}}" stepKey="choose90Days"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.rowByNumber('90')}}" time="30" stepKey="waitFor90Rows"/>
+        <seeNumberOfElements selector="{{StorefrontExchangeConverterSection.rows}}" userInput="90" stepKey="count90DailyRates"/>
+        <click selector="{{StorefrontExchangeConverterSection.thirtyDays}}" stepKey="choose30Days"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.rowByNumber('30')}}" time="30" stepKey="waitFor30Rows"/>
+        <seeNumberOfElements selector="{{StorefrontExchangeConverterSection.rows}}" userInput="30" stepKey="count30DailyRates"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.rowByNumber('1')}}" time="30" stepKey="verifyAccessibleData"/>
+    </test>
+</tests>

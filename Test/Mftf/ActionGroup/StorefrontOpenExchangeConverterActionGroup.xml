@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actionGroups xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/actionGroupSchema.xsd">
+    <actionGroup name="StorefrontOpenExchangeConverterActionGroup">
+        <annotations>
+            <description>Open the converter and wait for the Frankfurter catalogue to populate the selectors.</description>
+        </annotations>
+        <!-- This route uses native fetch. Wait for the actual selector, independent of theme JavaScript. -->
+        <amOnUrl url="{{_ENV.MAGENTO_BASE_URL}}{{StorefrontExchangeConverterPage.url}}" stepKey="openConverter"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.availableSelector}}" time="30" stepKey="waitForCurrencies"/>
+    </actionGroup>
+</actionGroups>

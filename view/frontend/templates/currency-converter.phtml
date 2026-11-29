@@ -1,0 +1,126 @@
+<?php
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \ShubhamCodes\ExchangeConverter\ViewModel\CurrencyConverter $currencyConverter */
+$currencyConverter = $block->getViewModel();
+?>
+<div class="ec" data-exchange-converter="<?= $escaper->escapeHtmlAttr($currencyConverter->options()) ?>">
+    <h1><?= $escaper->escapeHtml(__('Exchange Converter')) ?></h1>
+    <p class="ec-intro">
+        <?= $escaper->escapeHtml(__('Convert an amount and explore how the exchange rate has moved.')) ?>
+    </p>
+    <noscript><?= $escaper->escapeHtml(__('Enable JavaScript to use the currency converter.')) ?></noscript>
+    <div class="ec-grid">
+        <section class="ec-controls" aria-labelledby="ec-convert">
+            <h2 id="ec-convert"><?= $escaper->escapeHtml(__('Convert')) ?></h2>
+            <label for="ec-amount"><?= $escaper->escapeHtml(__('Amount')) ?></label>
+            <input id="ec-amount" type="number" min="0" step="any" inputmode="decimal" value="1" required>
+            <label for="ec-base"><?= $escaper->escapeHtml(__('From')) ?></label>
+            <select id="ec-base" disabled></select>
+            <div class="ec-rule">
+                <button type="button" id="ec-swap" disabled>
+                    <span aria-hidden="true">⇅</span> <?= $escaper->escapeHtml(__('Swap currencies')) ?>
+                </button>
+            </div>
+            <label for="ec-quote"><?= $escaper->escapeHtml(__('To')) ?></label>
+            <select id="ec-quote" disabled></select>
+            <div class="ec-result" role="status">
+                <span><?= $escaper->escapeHtml(__('Converted amount')) ?></span>
+                <strong id="ec-total">—</strong>
+                <span id="ec-equation"></span>
+                <small id="ec-asof"></small>
+            </div>
+        </section>
+        <section class="ec-history" aria-labelledby="ec-chart-title">
+            <div class="ec-history-head">
+                <h2 id="ec-chart-title"><?= $escaper->escapeHtml(__('Rate history')) ?></h2>
+                <div class="ec-period" role="group" aria-label="<?= $escaper->escapeHtmlAttr(__('History period')) ?>">
+                    <?php foreach ([7, 30, 90] as $days): ?>
+                        <button type="button" data-days="<?= (int)$days ?>"
+                                aria-pressed="<?= $days === 30 ? 'true' : 'false' ?>"
+                                aria-label="<?= $escaper->escapeHtmlAttr(__('Last %1 days', $days)) ?>">
+                            <?= $escaper->escapeHtml(__('%1D', $days)) ?>
+                        </button>
+                    <?php endforeach ?>
+                </div>
+            </div>
+            <div class="ec-chart-views" role="group" aria-label="<?= $escaper->escapeHtmlAttr(__('Chart view')) ?>">
+                <?php foreach (['trend' => __('Trend'), 'changes' => __('Changes'), 'distribution' => __('Distribution')] as $view => $label): ?>
+                    <button type="button" data-chart-view="<?= $escaper->escapeHtmlAttr($view) ?>"
+                            aria-pressed="<?= $view === 'trend' ? 'true' : 'false' ?>">
+                        <?= $escaper->escapeHtml($label) ?>
+                    </button>
+                <?php endforeach ?>
+            </div>
+            <p id="ec-pair" class="ec-pair"></p>
+            <div id="ec-analytics" hidden></div>
+            <div id="ec-plot" class="ec-plot" aria-hidden="true"></div>
+            <div id="ec-dates" class="ec-dates" aria-hidden="true"></div>
+            <p id="ec-chart-status" role="status"></p>
+            <dl id="ec-range-stats" class="ec-stats" hidden>
+                <div><dt><?= $escaper->escapeHtml(__('Period change')) ?></dt><dd id="ec-change"></dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Lowest rate')) ?></dt><dd id="ec-low"></dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Highest rate')) ?></dt><dd id="ec-high"></dd></div>
+            </dl>
+        </section>
+    </div>
+    <details id="ec-details" class="ec-disclosure ec-daily" hidden>
+        <summary>
+            <span class="ec-disclosure-copy">
+                <span id="ec-daily-title"><?= $escaper->escapeHtml(__('Daily rates')) ?></span>
+                <small id="ec-daily-context"></small>
+            </span>
+            <span class="ec-disclosure-action">
+                <span class="ec-show-details"><?= $escaper->escapeHtml(__('Show rates')) ?></span>
+                <span class="ec-hide-details"><?= $escaper->escapeHtml(__('Hide rates')) ?></span>
+            </span>
+        </summary>
+        <div class="ec-scroll" role="region" aria-labelledby="ec-daily-title" tabindex="0">
+            <table>
+                <caption class="ec-sr">
+                    <?= $escaper->escapeHtml(__('Historical exchange rates, newest first')) ?>
+                </caption>
+                <thead><tr><th scope="col"><?= $escaper->escapeHtml(__('Date')) ?></th>
+                    <th scope="col" id="ec-rate-heading"><?= $escaper->escapeHtml(__('Rate')) ?></th></tr></thead>
+                <tbody id="ec-rows"></tbody>
+            </table>
+        </div>
+    </details>
+    <details id="ec-metadata" class="ec-disclosure ec-metadata">
+        <summary>
+            <span class="ec-disclosure-copy">
+                <span><?= $escaper->escapeHtml(__('Currency details and rate sources')) ?></span>
+                <small>
+                    <?= $escaper->escapeHtml(
+                        __('Explore currency symbols, available history and publishing institutions.')
+                    ) ?>
+                </small>
+            </span>
+            <span class="ec-disclosure-action">
+                <span class="ec-show-details"><?= $escaper->escapeHtml(__('Show details')) ?></span>
+                <span class="ec-hide-details"><?= $escaper->escapeHtml(__('Hide details')) ?></span>
+            </span>
+        </summary>
+        <div class="ec-metadata-grid">
+            <div>
+                <label for="ec-source"><?= $escaper->escapeHtml(__('Rate source')) ?></label>
+                <select id="ec-source" disabled>
+                    <option value=""><?= $escaper->escapeHtml(__('Frankfurter blended rate')) ?></option>
+                </select>
+                <p id="ec-source-note" class="ec-note"></p>
+            </div>
+            <dl class="ec-facts">
+                <div><dt><?= $escaper->escapeHtml(__('Currencies')) ?></dt><dd id="ec-currency-names">—</dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Available history')) ?></dt><dd id="ec-coverage">—</dd></div>
+            </dl>
+        </div>
+        <p id="ec-meta-status" role="status"></p>
+    </details>
+    <button type="button" id="ec-retry" hidden><?= $escaper->escapeHtml(__('Try again')) ?></button>
+    <div class="ec-foot"><?= $escaper->escapeHtml(__('Reference rates provided by')) ?>
+        <a href="https://frankfurter.dev">Frankfurter</a>.
+        <?= $escaper->escapeHtml(__('Publication dates vary by currency.')) ?>
+    </div>
+</div>

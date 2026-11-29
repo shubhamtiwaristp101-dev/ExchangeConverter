@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="ShubhamCodes\ExchangeConverter\Block\StorefrontCacheIdentity" name="exchangeconverter.cache.identity"/>
+        </referenceContainer>
+        <referenceBlock name="footer_links">
+            <block class="Magento\Framework\View\Element\Html\Link\Current" name="exchangeconverter.footer.link" ifconfig="exchangeconverter/display/enabled">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">Exchange Converter</argument>
+                    <argument name="path" xsi:type="string">exchangeconverter</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

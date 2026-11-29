@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <exchangeconverter>
+            <display>
+                <enabled>1</enabled>
+                <base>EUR</base>
+                <quote>USD</quote>
+                <ttl>60</ttl>
+            </display>
+        </exchangeconverter>
+    </default>
+</config>

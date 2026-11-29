@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/testSchema.xsd">
+    <test name="StorefrontExchangeRateAndSwapTest">
+        <annotations>
+            <features value="Exchange Converter"/>
+            <stories value="Storefront currency conversion"/>
+            <title value="Look up and swap a published currency pair"/>
+            <description value="Select EUR and USD, verify the published conversion and chart, then reverse the pair."/>
+            <severity value="MAJOR"/>
+            <group value="exchange_converter"/>
+        </annotations>
+        <actionGroup ref="StorefrontOpenExchangeConverterActionGroup" stepKey="openConverter"/>
+        <see selector="h1" userInput="Exchange Converter" stepKey="verifyPageTitle"/>
+        <seeElement selector="{{StorefrontExchangeConverterSection.storefrontLogo}}" stepKey="verifyNativeStorefrontLogo"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.fromCurrency}}" userInput="EUR" stepKey="chooseEuro"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="USD" stepKey="chooseDollar"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="1 EUR = " time="30" stepKey="waitForEuroQuote"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.total}}" userInput="USD" time="30" stepKey="verifyConvertedCurrency"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.publicationDate}}" userInput="Published" time="30" stepKey="verifyPublicationDate"/>
+        <waitForElement selector="{{StorefrontExchangeConverterSection.chartLine}}" time="30" stepKey="verifyHistoricalChart"/>
+        <click selector="{{StorefrontExchangeConverterSection.swap}}" stepKey="swapCurrencies"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="1 USD = " time="30" stepKey="waitForReverseQuote"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.total}}" userInput="EUR" time="30" stepKey="verifyReverseCurrency"/>
+        <seeInField selector="{{StorefrontExchangeConverterSection.fromCurrency}}" userInput="USD" stepKey="verifySource"/>
+        <seeInField selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="EUR" stepKey="verifyDestination"/>
+    </test>
+</tests>

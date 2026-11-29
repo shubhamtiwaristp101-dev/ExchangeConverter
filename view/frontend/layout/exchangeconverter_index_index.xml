@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="ShubhamCodes_ExchangeConverter::css/currency-converter.css"/>
+        <script src="ShubhamCodes_ExchangeConverter::js/currency-converter.js" defer="defer"/>
+    </head>
+    <body>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceBlock name="exchangeconverter.cache.identity">
+            <arguments>
+                <argument name="converter_page" xsi:type="boolean">true</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="exchangeconverter.converter" template="ShubhamCodes_ExchangeConverter::currency-converter.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">ShubhamCodes\ExchangeConverter\ViewModel\CurrencyConverter</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

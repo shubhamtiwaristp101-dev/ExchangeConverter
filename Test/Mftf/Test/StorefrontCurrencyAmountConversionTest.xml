@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/testSchema.xsd">
+    <test name="StorefrontCurrencyAmountConversionTest">
+        <annotations>
+            <features value="Exchange Converter"/>
+            <stories value="Storefront currency conversion"/>
+            <title value="Convert and validate an entered amount"/>
+            <description value="Compare EUR to itself to assert exact positive, zero and invalid amounts without hardcoding a market rate."/>
+            <severity value="MAJOR"/>
+            <group value="exchange_converter"/>
+        </annotations>
+        <actionGroup ref="StorefrontOpenExchangeConverterActionGroup" stepKey="openConverter"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.fromCurrency}}" userInput="EUR" stepKey="chooseSource"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="EUR" stepKey="chooseDestination"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="1 EUR = 1 EUR" time="30" stepKey="waitForIdentityRate"/>
+        <fillField selector="{{StorefrontExchangeConverterSection.amount}}" userInput="125" stepKey="enterAmount"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.total}}" userInput="125.00" time="30" stepKey="verifyConversion"/>
+        <see selector="{{StorefrontExchangeConverterSection.total}}" userInput="125.00" stepKey="assertConvertedAmount"/>
+        <fillField selector="{{StorefrontExchangeConverterSection.amount}}" userInput="0" stepKey="enterZero"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.total}}" userInput="0.00" time="30" stepKey="verifyZero"/>
+        <fillField selector="{{StorefrontExchangeConverterSection.amount}}" userInput="-1" stepKey="enterNegativeAmount"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="Enter a valid" time="30" stepKey="verifyInvalidAmount"/>
+    </test>
+</tests>

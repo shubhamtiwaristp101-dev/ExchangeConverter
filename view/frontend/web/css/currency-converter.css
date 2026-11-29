@@ -1,0 +1,141 @@
+.ec {
+    /* Match the stock Luma palette used by links, primary actions and secondary surfaces. */
+    --ec-ink: #333;
+    --ec-muted: #575757;
+    --ec-border: #d6d6d6;
+    --ec-paper: #f6f6f6;
+    --ec-surface: #fff;
+    --ec-brand: #006bb4;
+    --ec-result-surface: #f1f7fb;
+    color: var(--ec-ink);
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 0 0 clamp(20px, 4vw, 48px); padding-top: clamp(18px, 2.4vw, 32px);
+    box-sizing: border-box;
+}
+.ec *, .ec *::before, .ec *::after {box-sizing: border-box}
+.ec [hidden] {display: none !important}
+.ec .ec-history-head, .ec .ec-dates {display:flex; justify-content:space-between; align-items:center; gap:12px}
+.ec a {color:var(--ec-brand); text-decoration:underline; text-underline-offset:3px}
+.ec h1 {font-family:inherit; font-size:clamp(30px,3.2vw,48px); line-height:1.12; font-weight:300; letter-spacing:normal; margin:0 0 10px; color:var(--ec-ink)}
+.ec .ec-intro {margin:0 0 30px; color:var(--ec-muted)}
+.ec h2 {font-family:inherit; font-size:clamp(22px,2vw,28px); line-height:1.25; font-weight:300; letter-spacing:normal; margin:0; color:var(--ec-ink)}
+.ec .ec-grid {display:grid; grid-template-columns:minmax(265px,.78fr) minmax(0,1.45fr); gap:18px; align-items:stretch}
+.ec section {min-width:0; background:var(--ec-surface); border:1px solid var(--ec-border); border-radius:4px; padding:clamp(19px,2.3vw,32px)}
+.ec label {display:block; margin:16px 0 5px; font-weight:600; font-size:14px}
+.ec input, .ec select {background-color:var(--ec-surface); color:var(--ec-ink); border:1px solid #888; border-radius:2px; font:inherit;
+    height:45px; width:100%; padding:8px 12px; min-width:0}
+.ec select {appearance:auto; background-image:none; padding-inline-end:5px}
+.ec button {background:var(--ec-surface); color:var(--ec-ink); border:1px solid var(--ec-border); border-radius:3px; min-height:44px; cursor:pointer;
+    box-shadow:none; font-family:inherit; font-size:14px; line-height:1.4; font-weight:500; padding:7px 11px; text-transform:none; letter-spacing:normal}
+.ec button:hover {background:var(--ec-paper); color:var(--ec-brand); border-color:var(--ec-brand)}
+.ec #ec-swap {gap:6px}
+.ec button:disabled {opacity:.55; cursor:wait}
+.ec :focus-visible {outline:3px solid #1766c3; outline-offset:4px}
+.ec .ec-rule {display:flex; align-items:center; gap:8px; margin:14px 0 -9px}
+.ec .ec-rule::before, .ec .ec-rule::after {content:""; height:1px; background:var(--ec-border); flex:1}
+.ec .ec-result {margin-top:22px; background:var(--ec-result-surface); color:var(--ec-ink); border-inline-start:3px solid var(--ec-brand); border-radius:3px; padding:16px 18px; display:grid; gap:4px}
+.ec .ec-result > span:first-child {font-size:14px; color:var(--ec-muted)}
+.ec .ec-result small {font-size:13px; color:var(--ec-muted)}
+.ec .ec-result strong {font-size:clamp(24px,3.1vw,39px); line-height:1.16; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
+.ec .ec-period {display:flex; padding:3px; border:1px solid var(--ec-border); border-radius:4px; background:var(--ec-paper); flex-shrink:0}
+.ec .ec-period button {background:transparent; min-width:44px; border:0; padding:6px 9px}
+.ec .ec-period [aria-pressed=true] {background:var(--ec-brand); color:var(--ec-surface); font-weight:600}
+.ec .ec-period button:hover:not([aria-pressed=true]) {text-decoration:underline}
+.ec .ec-pair {color:var(--ec-muted); margin:18px 0 0; min-height:1.5em; font-size:14px}
+.ec .ec-plot {min-height:220px; display:grid; align-items:center}
+.ec svg {width:100%; height:auto; display:block; overflow:visible}
+.ec svg text {font-family:inherit; font-size:12px; fill:var(--ec-muted)}
+.ec .ec-plot line {stroke:var(--ec-border)}
+.ec .ec-plot polyline {stroke:var(--ec-brand)}
+.ec .ec-plot circle {fill:var(--ec-surface); stroke:var(--ec-brand); stroke-width:1.5}
+.ec .ec-dates, .ec #ec-chart-status {font-size:13px; color:var(--ec-muted)}
+.ec #ec-chart-status:empty {margin:0}
+.ec details {margin-top:20px; border-top:1px solid var(--ec-border)}
+.ec summary {padding:14px 0 0; color:var(--ec-brand); cursor:pointer; font-weight:600; font-size:14px}
+.ec .ec-scroll {
+    max-height:min(410px, 60vh);
+    overflow:auto;
+    border-radius:0 0 4px 4px;
+}
+.ec .ec-daily table {border-spacing:0; border-collapse:separate; table-layout:fixed}
+.ec .ec-daily th, .ec .ec-daily td {padding:9px clamp(16px, 2.5vw, 32px)}
+.ec .ec-daily th {position:sticky; top:0; background:var(--ec-paper); font-weight:600}
+.ec .ec-daily tbody tr:nth-child(even) {background:#fafafa}
+.ec .ec-daily tbody tr:last-child td {border-bottom:0}
+.ec .ec-daily > summary:focus-visible, .ec .ec-scroll:focus-visible {outline-offset:-3px}
+@media (min-width:741px) {
+    .ec .ec-daily td, .ec .ec-daily th {padding-inline:24px}
+}
+
+.ec table {width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+.ec th, .ec td {text-align:start; padding:8px; border-bottom:1px solid var(--ec-border)}
+.ec th:last-child, .ec td:last-child {text-align:end}
+.ec .ec-foot {color:var(--ec-muted); margin-top:22px; font-size:13px}
+.ec #ec-retry {margin-top:12px}
+.ec .ec-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media(max-width:740px) {
+    .ec .ec-grid {grid-template-columns:minmax(0,1fr)}
+    .ec .ec-plot {min-height:150px}
+    .ec .ec-history-head {flex-wrap:wrap}
+}
+
+.ec .ec-stats {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0 0}
+.ec .ec-stats div {border-inline-start:2px solid var(--ec-border); padding-inline-start:10px}
+.ec dt {font-size:13px; font-weight:500; color:var(--ec-muted); margin:0}
+.ec dd {font-weight:650; font-variant-numeric:tabular-nums; margin:4px 0 0; overflow-wrap:anywhere}
+.ec .ec-disclosure {background:var(--ec-surface); border:1px solid var(--ec-border); border-radius:4px; padding:0}
+.ec .ec-disclosure > summary {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px;
+    font-size:18px; color:var(--ec-ink); padding:16px 24px; list-style:none;
+}
+.ec .ec-disclosure > summary::-webkit-details-marker {display:none}
+.ec .ec-disclosure-copy {display:grid; gap:3px}
+.ec .ec-disclosure-copy small {font-size:14px; font-weight:400; color:var(--ec-muted)}
+.ec .ec-disclosure-action {display:inline-flex; align-items:center; gap:10px; color:var(--ec-brand); font-size:14px}
+.ec .ec-disclosure-action::after {
+    content:""; width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0;
+    transform:rotate(45deg) translateY(-2px);
+}
+.ec .ec-disclosure[open] .ec-disclosure-action::after {transform:rotate(225deg) translateY(-2px)}
+.ec .ec-hide-details, .ec .ec-disclosure[open] .ec-show-details {display:none}
+.ec .ec-disclosure[open] .ec-hide-details {display:inline}
+.ec .ec-disclosure > summary:hover .ec-disclosure-action {text-decoration:underline}
+.ec .ec-disclosure[open] > summary {border-bottom:1px solid var(--ec-border)}
+.ec .ec-metadata-grid {padding:0 24px 18px}
+.ec .ec-metadata #ec-meta-status:not(:empty) {padding:0 24px 18px}
+.ec .ec-metadata-grid {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start}
+.ec .ec-facts {display:grid; gap:10px; margin:16px 0 0}
+.ec .ec-note, .ec #ec-meta-status {font-size:13px; color:var(--ec-muted); margin:7px 0 0}
+.ec #ec-meta-status:empty {margin:0}
+@media(max-width:740px) {
+    .ec .ec-metadata-grid {grid-template-columns:minmax(0,1fr); gap:4px}
+    .ec .ec-stats {gap:5px}
+}
+
+@media (max-width:740px) {
+    .ec .ec-disclosure > summary {padding:14px 16px}
+    .ec .ec-daily .ec-disclosure-copy {min-width:0; flex:1}
+    .ec .ec-daily .ec-disclosure-action {white-space:nowrap}
+}
+
+.ec .ec-chart-views {display:flex; border-bottom:1px solid var(--ec-border); margin-top:14px}
+.ec .ec-chart-views button {border:0; border-radius:0; border-bottom:3px solid transparent; padding:8px 12px; background:transparent}
+.ec .ec-chart-views button[aria-pressed=true] {color:var(--ec-brand); font-weight:600; border-bottom-color:var(--ec-brand)}
+.ec #ec-analytics h3 {font-size:16px; font-weight:600; margin:17px 0 8px}
+.ec #ec-analytics p {color:var(--ec-muted); font-size:13px; margin:12px 0 0}
+.ec .ec-guide {stroke:var(--ec-border); stroke-dasharray:3 4}
+.ec .ec-zero {stroke:#78838c}
+.ec .ec-rise, .ec .ec-current rect {fill:var(--ec-brand)}
+.ec .ec-fall {fill:#536878}
+.ec .ec-bins {list-style:none; padding:0; margin:14px 0}
+.ec .ec-bins li {display:grid; grid-template-columns:minmax(0,44%) minmax(32px,1fr) 2em; align-items:center; gap:10px; margin:8px 0; font-size:13px; font-variant-numeric:tabular-nums}
+.ec .ec-bins small {display:block; color:var(--ec-brand); font-size:12px}
+.ec .ec-bins strong {text-align:end}
+.ec .ec-bin-track {background:#f0f3f5}
+.ec .ec-bin svg {height:12px; fill:#83a5bc}
+.ec .ec-plot[hidden], .ec .ec-dates[hidden] {display:none}
+
+.ec .ec-stats dd small {display:block; margin-top:4px; color:var(--ec-muted); font-size:12px; font-weight:400}

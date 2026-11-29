@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/testSchema.xsd">
+    <test name="StorefrontExchangeRateSourceTest">
+        <annotations>
+            <features value="Exchange Converter"/>
+            <stories value="Choose a publishing institution"/>
+            <title value="Compare a central bank rate with the blended rate"/>
+            <description value="Select a currency pair and the ECB to verify source-specific rates, history, metadata and coverage."/>
+            <severity value="MAJOR"/>
+            <group value="exchange_converter"/>
+        </annotations>
+        <actionGroup ref="StorefrontOpenExchangeConverterActionGroup" stepKey="openConverter"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.fromCurrency}}" userInput="EUR" stepKey="chooseEuro"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="USD" stepKey="chooseDollar"/>
+        <click selector="{{StorefrontExchangeConverterSection.sourceDisclosure}}" stepKey="openRateSources"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.availableSource}}" time="45" stepKey="waitForSources"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.availableSource}}" userInput="ECB" stepKey="chooseEcb"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.publicationDate}}" userInput="ECB" time="45" stepKey="waitForEcbQuote"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.sourceNote}}" userInput="datasets" time="45" stepKey="waitForInstitution"/>
+        <see selector="{{StorefrontExchangeConverterSection.sourceNote}}" userInput="reference rate" stepKey="verifyRateType"/>
+        <seeInField selector="{{StorefrontExchangeConverterSection.availableSource}}" userInput="ECB" stepKey="verifySource"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.periodStats}}" time="45" stepKey="waitForSourceHistory"/>
+        <seeElement selector="{{StorefrontExchangeConverterSection.coverage}}" stepKey="verifyCoverage"/>
+        <!-- The offline provider returns a coverage outage for JPY while ECB quotes still work. -->
+        <selectOption selector="{{StorefrontExchangeConverterSection.toCurrency}}" userInput="JPY" stepKey="chooseYen"/>
+        <waitForElementVisible selector="{{StorefrontExchangeConverterSection.availableSource}}" time="45" stepKey="waitForYenSources"/>
+        <selectOption selector="{{StorefrontExchangeConverterSection.availableSource}}" userInput="ECB" stepKey="chooseYenPublisher"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.publicationDate}}" userInput="ECB" time="45" stepKey="waitForPublishedYen"/>
+        <waitForText selector="{{StorefrontExchangeConverterSection.equation}}" userInput="JPY" time="45" stepKey="verifyYenQuote"/>
+    </test>
+</tests>

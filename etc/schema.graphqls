@@ -1,0 +1,41 @@
+type Query {
+    exchangeConverterCurrencies: [ExchangeConverterCurrency!]! @resolver(class: "ShubhamCodes\\ExchangeConverter\\Model\\Resolver\\ExchangeRateResolver") @cache(cacheable: false) @doc(description: "Currency catalogue for the current store.")
+    exchangeConverterLatest(base: String!, quote: String!, source: String): ExchangeConverterObservation @resolver(class: "ShubhamCodes\\ExchangeConverter\\Model\\Resolver\\ExchangeRateResolver") @cache(cacheable: false) @doc(description: "Latest published units of quote per unit of base.")
+    exchangeConverterPairDetails(base: String!, quote: String!, source: String): ExchangeConverterPairDetails @resolver(class: "ShubhamCodes\\ExchangeConverter\\Model\\Resolver\\ExchangeRateResolver") @cache(cacheable: false) @doc(description: "Currency profiles, pair coverage and source metadata.")
+    exchangeConverterHistory(base: String!, quote: String!, days: Int!, source: String): [ExchangeConverterObservation!] @resolver(class: "ShubhamCodes\\ExchangeConverter\\Model\\Resolver\\ExchangeRateResolver") @cache(cacheable: false) @doc(description: "Published observations within the last 7, 30 or 90 calendar days (UTC).")
+}
+
+type ExchangeConverterCurrency {
+    code: String!
+    name: String!
+}
+
+type ExchangeConverterObservation {
+    base: String!
+    quote: String!
+    date: String! @doc(description: "ExchangeRate date in YYYY-MM-DD format.")
+    rate: Float!
+}
+
+type ExchangeConverterCurrencyProfile {
+    code: String!
+    name: String!
+    symbol: String!
+}
+
+type ExchangeConverterSource {
+    key: String!
+    name: String!
+}
+
+type ExchangeConverterPairDetails {
+    base_currency: ExchangeConverterCurrencyProfile!
+    quote_currency: ExchangeConverterCurrencyProfile!
+    start_date: String
+    end_date: String
+    sources: [ExchangeConverterSource!]!
+    source_name: String
+    frequency: String
+    rate_type: String
+    dataset_count: Int
+}
